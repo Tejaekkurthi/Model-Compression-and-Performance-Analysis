@@ -5,6 +5,7 @@ from pathlib import Path
 
 import torch
 import torch.nn as nn
+import matplotlib.pyplot as plt
 import numpy as np
 
 import lab10_starter as S
@@ -734,34 +735,68 @@ def apply_decision_rule(table_rows):
 
 def generate_figures(table_rows):
 
+    label_offsets = {
+        "Baseline": (-10, 12),
+        "Quantized": (-10, 12),
+        "Pruned_256": (15, 18),
+        "Pruned_128": (15, -12),
+        "Pruned_64": (15, -18),
+        "Combined_64_INT8": (10, 12),
+        "Unpruned_Control": (10, 12)
+    }
+
     for batch in [1, 32]:
 
-        plot_rows = []
+        fig, ax = plt.subplots(figsize=(10, 6))
 
         for row in table_rows:
 
-            plot_rows.append({
-                "name": row["configuration"],
-                "accuracy": row["mean_accuracy"],
-                "p50": row[
-                    f"batch{batch}_p50_mean_ms"
-                ]
-            })
+            name = row["configuration"]
+
+            latency = row[
+                f"batch{batch}_p50_mean_ms"
+            ]
+
+            accuracy = row["mean_accuracy"] * 100
+
+            ax.scatter(latency, accuracy, s=60)
+
+            offset = label_offsets[name]
+
+            ax.annotate(
+                name,
+                (latency, accuracy),
+                xytext=offset,
+                textcoords="offset points",
+                fontsize=9,
+                ha="right" if offset[0] < 0 else "left",
+                arrowprops={
+                    "arrowstyle": "-",
+                    "linewidth": 0.6
+                }
+            )
+
+        ax.set_xlabel("Median inference latency (ms)")
+        ax.set_ylabel("Mean test accuracy (%)")
+
+        ax.set_title(
+            f"Accuracy vs Median Latency (Batch {batch})"
+        )
+
+        ax.grid(True, alpha=0.25)
+
+        ax.margins(x=0.15, y=0.20)
+
+        fig.tight_layout()
 
         figure_path = (
             RESULTS
             / f"accuracy_vs_latency_batch{batch}.png"
         )
 
-        S.plot_tradeoff(
-            plot_rows,
-            "p50",
-            str(figure_path),
-            title=(
-                f"Accuracy vs Median Latency "
-                f"(Batch {batch})"
-            )
-        )
+        fig.savefig(figure_path, dpi=150)
+
+        plt.close(fig)
 
         print(f"Saved {figure_path}")
 
