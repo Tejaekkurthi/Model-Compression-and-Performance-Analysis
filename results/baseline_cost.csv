@@ -1,0 +1,2 @@
+configuration,seed,size_kb,extra_memory_mb,memory_batch_size
+Baseline,0,4404.3798828125,9.0,256
