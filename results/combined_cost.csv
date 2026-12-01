@@ -1,0 +1,2 @@
+configuration,seed,size_kb,extra_memory_mb,memory_batch_size
+Combined_64_INT8,0,14.9423828125,5.75,256

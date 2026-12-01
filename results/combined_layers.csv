@@ -1,0 +1,10 @@
+configuration,seed,layer,weight_dtype,weight_shape,is_quantized
+Combined_64_INT8,0,0,torch.qint8,"(64, 64)",True
+Combined_64_INT8,0,2,torch.qint8,"(64, 64)",True
+Combined_64_INT8,0,4,torch.qint8,"(10, 64)",True
+Combined_64_INT8,1,0,torch.qint8,"(64, 64)",True
+Combined_64_INT8,1,2,torch.qint8,"(64, 64)",True
+Combined_64_INT8,1,4,torch.qint8,"(10, 64)",True
+Combined_64_INT8,2,0,torch.qint8,"(64, 64)",True
+Combined_64_INT8,2,2,torch.qint8,"(64, 64)",True
+Combined_64_INT8,2,4,torch.qint8,"(10, 64)",True
