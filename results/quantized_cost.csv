@@ -1,0 +1,2 @@
+configuration,seed,size_kb,extra_memory_mb,memory_batch_size
+Quantized,0,1111.8173828125,11.67578125,256

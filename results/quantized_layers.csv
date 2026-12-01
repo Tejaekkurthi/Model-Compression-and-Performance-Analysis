@@ -1,0 +1,10 @@
+seed,layer,weight_dtype,weight_shape,is_quantized
+0,0,torch.qint8,"(1024, 64)",True
+0,2,torch.qint8,"(1024, 1024)",True
+0,4,torch.qint8,"(10, 1024)",True
+1,0,torch.qint8,"(1024, 64)",True
+1,2,torch.qint8,"(1024, 1024)",True
+1,4,torch.qint8,"(10, 1024)",True
+2,0,torch.qint8,"(1024, 64)",True
+2,2,torch.qint8,"(1024, 1024)",True
+2,4,torch.qint8,"(10, 1024)",True

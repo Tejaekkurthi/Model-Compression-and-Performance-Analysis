@@ -22,6 +22,32 @@ This project investigates post-training quantization and structured pruning of a
 - Quantization backend: oneDNN
 - Inference measurement threads: 1
 
+## Measurement conditions
+
+- Power supply: Laptop connected to charger
+- Background applications:
+  - WhatsApp
+  - Notepad
+  - Windows File Explorer
+  - Microsoft Edge
+  - PyCharm
+- Inference threads: 1
+- Warm-up passes: 30
+- Timing repetitions: 300
+- Latency batch sizes: 1 and 32
+- Memory measurement batch size: 256
+- Cost measurement seed: 0
+- Timing sessions: 2
+
+The experiments were performed under normal laptop usage
+conditions. Background CPU activity was not systematically
+monitored.
+
+The baseline showed considerable latency variation between
+the two timing sessions. Both measurements were retained
+to account for this variability. The exact cause of the
+variation was not established.
+
 ## Prediction (written before piece 3 was measured)
 
 I expect structured pruning to reduce the model size because removing entire hidden neurons reduces the dimensions of the weight matrices.
