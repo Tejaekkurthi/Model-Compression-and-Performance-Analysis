@@ -1,0 +1,5 @@
+configuration,seed,size_kb,extra_memory_mb,memory_batch_size
+Pruned_256,0,336.3798828125,2.59765625,256
+Pruned_128,0,106.3798828125,1.8984375,256
+Pruned_64,0,39.3798828125,1.7109375,256
+Unpruned_Control,0,4404.3798828125,9.0859375,256
