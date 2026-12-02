@@ -224,7 +224,46 @@ These four main experiments took approximately 3 minutes and 42 seconds.
 
 This does not include environment installation, separate timing sessions, verification commands, final table generation or slice evaluation.
 
-Complete end-to-end reproduction runtime: Pending fresh-clone reproduction test.
+### Fresh-clone reproduction test
+
+The reproduction test was completed on December 1, 2026, using a separate clone named `Lab10-Reproduction-Test` and a fresh virtual environment with dependencies installed from `requirements.txt`.
+
+All five experimental pieces were reproduced successfully without modifying the Python source code.
+
+| Verification | Result |
+|---|---|
+| Model configurations | 7/7 reproduced |
+| Model accuracy values | 21/21 exact matches |
+| Serialized model sizes | 7/7 exact matches |
+| Timing measurements | 28/28 generated |
+| Pairwise comparisons | 21/21 generated |
+| Per-class slice comparisons | 30/30 exact matches |
+| Per-class summary rows | 10/10 exact matches |
+| Figures | 3/3 regenerated |
+
+### Reproduction runtime
+
+| Experiment | Original (seconds) | Reproduced (seconds) |
+|---|---:|---:|
+| Baseline | 85.79 | 86.10 |
+| INT8 quantization | 18.38 | 18.29 |
+| Structured pruning | 98.28 | 97.83 |
+| Combined compression | 19.05 | 18.02 |
+| Total main experimental runtime | 221.50 | 220.24 |
+
+The total elapsed reproduction time was 2344.34 seconds (39 minutes and 4.34 seconds), including verification, repeated timing measurements, figure generation and waiting periods between commands.
+
+The four main experimental runs took 220.24 seconds. Dependency installation was completed before the stopwatch was started. The active runtime of additional commands was not measured separately.
+
+### Reproduction observations
+
+Git comparison confirmed exact matches for all seed-level accuracies, mean accuracies and serialized model sizes. Both slice CSV files were identical to the original results.
+
+Memory differences remained within the predefined 1 MB measurement noise threshold.
+
+Latency measurements varied between runs. The reproduced baseline had lower timing variability, and applying the unchanged decision rule identified all three structured pruning configurations as faster than the baseline across all four latency metrics.
+
+The original prediction, decision rule and experimental results remain unchanged. The reproduced results were used only to verify reproducibility.
 
 ## Measurement conditions
 
